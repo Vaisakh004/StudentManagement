@@ -1,0 +1,433 @@
+#root{
+  width: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f6f8;
+  color: #333;
+  transition: all 0.3s ease;
+}
+
+body.dark-mode {
+  background-color: #1a1a1a;
+  color: #eaeaea;
+}
+
+/* ===== Login Page ===== */
+.login-container {
+  display: flex;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(120deg, #4a90e2, #7b61ff);
+}
+
+.login-box {
+  background-color: #fff;
+  padding: 40px 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  width: 300px;
+  text-align: center;
+}
+
+.login-box h2 {
+  margin-bottom: 20px;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 10px;
+  background-color: #4a90e2;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.error {
+  color: red;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+/* ===== Main Layout ===== */
+.main-layout {
+  display: flex;
+  min-height: 100vh;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.main-layout.dark {
+  background-color: #121212;
+  color: #ddd;
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+  width: 198px;
+  background-color: #fff;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sidebar h2 {
+  color: #4a90e2;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+
+.sidebar a:hover {
+  color: #4a90e2;
+}
+
+/* ===== Sidebar Footer ===== */
+.sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.toggle-btn,
+.logout-btn {
+  background-color: #4a90e2;
+  border: none;
+  color: white;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s;
+}
+
+.toggle-btn:hover,
+.logout-btn:hover {
+  background-color: #357ae8;
+}
+
+/* Dark Mode Sidebar */
+.main-layout.dark .sidebar {
+  background-color: #1f1f1f;
+}
+
+.main-layout.dark .sidebar a {
+  color: #ccc;
+}
+
+.main-layout.dark .sidebar a:hover {
+  color: #7b61ff;
+}
+
+/* ===== Content ===== */
+.content {
+  flex: 1;
+  padding: 30px;
+  background-color: #f9fafc;
+}
+
+.main-layout.dark .content {
+  background-color: #181818;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .main-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-around;
+    box-shadow: none;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .content {
+    padding: 15px;
+  }
+}
+/* ===== Student Table Styles ===== */
+.student-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  color: #333;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.student-table th,
+.student-table td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.student-table th {
+  background-color: #2c3e50;
+  color: white;
+}
+
+/* 🌙 Dark Mode Overrides */
+body.dark-mode .student-table {
+  background-color: #1f1f1f;
+  color: #eaeaea;
+}
+
+body.dark-mode .student-table th {
+  background-color: #333;
+  color: #fff;
+}
+
+body.dark-mode .student-table td {
+  border-bottom: 1px solid #444;
+}
+.main-content{
+  width: 100%;
+}
+.header{
+display: flex;
+justify-content: space-around;
+align-items: center;
+}
+.header-actions{
+  display: flex
+;
+    gap: 17px;
+}
+/* --- Sidebar Base --- */
+.sidebar {
+  width: 198px;
+  height: 100vh;
+  background-color: #ffffff;
+  border-right: 1px solid #ddd;
+  padding: 20px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+/* --- Header --- */
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sidebar-logo {
+  width: 35px;
+  height: 35px;
+}
+
+.sidebar-header h2 {
+  font-size: 1.1rem;
+  color: #333;
+}
+
+/* --- Navigation Links --- */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  margin-top: 40px;
+  gap: 12px;
+}
+
+.sidebar-nav a {
+  text-decoration: none;
+  color: #444;
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 10px 14px;
+  border-radius: 8px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.sidebar-nav a:hover {
+  background-color: #f0f4ff;
+  color: #0056b3;
+}
+
+.sidebar-nav a.active {
+  background-color: #0056b3;
+  color: #fff;
+}
+
+/* --- Footer Buttons --- */
+.sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.dark-toggle,
+.logout-btn {
+  background-color: #007bff;
+  border: none;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+}
+
+.dark-toggle:hover,
+.logout-btn:hover {
+  background-color: #0056b3;
+}
+
+/* --- Dark Mode --- */
+.sidebar.dark {
+  background-color: #1e1e1e;
+  border-right: 1px solid #333;
+}
+
+.sidebar.dark h2 {
+  color: #fff;
+}
+
+.sidebar.dark a {
+  color: #ccc;
+}
+
+.sidebar.dark a:hover {
+  background-color: #333;
+  color: #fff;
+}
+
+.sidebar.dark a.active {
+  background-color: #007bff;
+}
+
+.sidebar.dark .dark-toggle,
+.sidebar.dark .logout-btn {
+  background-color: #333;
+}
+
+.sidebar.dark .dark-toggle:hover,
+.sidebar.dark .logout-btn:hover {
+  background-color: #555;
+}
+/* === MAIN LAYOUT === */
+.main-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f9f9f9;
+}
+
+/* === SIDEBAR === */
+.sidebar {
+  width: 198px;
+  height: 100vh;
+  background-color: #ffffff;
+  border-right: 1px solid #ddd;
+  padding: 20px 15px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+  z-index: 100; /* stays above content */
+}
+
+/* === MAIN CONTENT AREA === */
+.main-content {
+  margin-left: 230px; /* ✅ make space for sidebar */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* === HEADER === */
+.header {
+  position: sticky;
+  top: 0;
+  background-color: #fff;
+  border-bottom: 1px solid #ddd;
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+}
+
+.title {
+  font-size: 1.6rem;
+  color: #333;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.dark-mode-toggle,
+.logout-btn {
+  background-color: #007bff;
+  border: none;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.dark-mode-toggle:hover,
+.logout-btn:hover {
+  background-color: #0056b3;
+  border: none;
+}
+
+/* === PAGE CONTENT === */
+.content {
+  flex: 1;
+  padding: 20px;
+}
+
+/* === DARK MODE === */
+.dark .main-content {
+  background-color: #121212;
+  color: #f0f0f0;
+}
+
+.dark .header {
+  background-color: #1e1e1e;
+  border-bottom: 1px solid #333;
+}
+
+.dark .title {
+  color: #fff;
+}
