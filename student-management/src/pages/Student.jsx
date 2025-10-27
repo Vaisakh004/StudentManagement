@@ -112,7 +112,7 @@ export default Student;
 // ✅ Styles
 const styles = {
   button: {
-    backgroundColor: "#4a90e2",
+    backgroundColor: "#007bff",
     color: "white",
     border: "none",
     padding: "10px 20px",

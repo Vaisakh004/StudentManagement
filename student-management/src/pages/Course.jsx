@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import edit1 from"../../src/assets/pencil.png"
 import delete1 from "../../src/assets/bin.png"
+import plus from"../../src/assets/add2.png"
 
 function Course() {
   const [courses, setCourses] = useState([]);
@@ -42,7 +43,7 @@ function Course() {
     <div className="content">
       <div style={{ textAlign: "right", marginBottom: "20px" }}>
         <button onClick={() => navigate("/addcourse")} style={styles.button}>
-          ➕ Add Course
+        <div style={{display:"flex",alignItems:"center",gap:"10px"}}>  <img src={plus} alt="" width={20} height={20}/> Add Course</div>
         </button>
       </div>
 
@@ -62,9 +63,9 @@ function Course() {
           </thead>
           <tbody>
             {courses.length > 0 ? (
-              courses.map((c) => (
+              courses.map((c,index) => (
                 <tr key={c.courseid}>
-                  <td>{c.courseid}</td>
+                  <td>{index+1}</td>
                   <td>{c.courseName}</td>
                   <td>{c.courseCode}</td>
                   <td>{c.instructor}</td>
@@ -109,7 +110,7 @@ const styles = {
     marginBottom: "30px",
   },
   button: {
-    backgroundColor: "#4a90e2",
+    backgroundColor: "#007bff",
     color: "white",
     border: "none",
     padding: "10px 20px",
