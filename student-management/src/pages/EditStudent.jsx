@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 
 function EditStudent() {
@@ -6,9 +6,18 @@ function EditStudent() {
   const location = useLocation();
   const studentData = location.state?.student;
 
-  // ✅ Redirect if no student data (e.g., direct access)
+  const [theme, setTheme] = useState(
+    localStorage.getItem("theme") || "light"
+  );
+
+  useEffect(() => {
+    const savedTheme = localStorage.getItem("theme") || "light";
+    document.body.className = savedTheme === "dark" ? "dark-mode" : "";
+    setTheme(savedTheme);
+  }, []);
+
   if (!studentData) {
-    navigate("/students");
+    navigate("/student");
   }
 
   const [formData, setFormData] = useState({
@@ -20,7 +29,6 @@ function EditStudent() {
     stemail: studentData.stemail,
   });
 
-  // ✅ Handle input change
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -28,7 +36,6 @@ function EditStudent() {
     });
   };
 
-  // ✅ Update student (PUT)
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -43,10 +50,10 @@ function EditStudent() {
       );
 
       if (res.ok) {
-        alert("✅ Student updated successfully!");
-        navigate("/students"); // go back to student list
+        alert("Student updated successfully!");
+        navigate("/student");
       } else {
-        alert("❌ Failed to update student!");
+        alert(" Failed to update student!");
       }
     } catch (err) {
       console.error("Error updating student:", err);
@@ -55,75 +62,62 @@ function EditStudent() {
   };
 
   return (
-    <div style={styles.container}>
-      <h2 style={styles.heading}>✏️ Edit Student</h2>
+    <div
+      style={{
+        ...styles.container,
+        backgroundColor: theme === "dark" ? "#1e1e1e" : "#f8f9fa",
+        color: theme === "dark" ? "#eaeaea" : "#2c3e50",
+        boxShadow:
+          theme === "dark"
+            ? "0 2px 12px rgba(255,255,255,0.05)"
+            : "0 2px 10px rgba(0,0,0,0.1)",
+      }}
+    >
+      <h2  style={{
+    ...styles.heading,
+    color: theme === "dark" ? "#f5f5f5" : "#2c3e50",
+  }}>✏️ Edit Student</h2>
 
       <form onSubmit={handleSubmit} style={styles.form}>
-        <input
-          type="text"
-          name="student_name"
-          placeholder="Student Name"
-          value={formData.student_name}
-          onChange={handleChange}
-          required
-          style={styles.input}
-        />
-        <input
-          type="text"
-          name="student_class"
-          placeholder="Class"
-          value={formData.student_class}
-          onChange={handleChange}
-          required
-          style={styles.input}
-        />
-        <input
-          type="text"
-          name="stparent_name"
-          placeholder="Parent Name"
-          value={formData.stparent_name}
-          onChange={handleChange}
-          required
-          style={styles.input}
-        />
-        <input
-          type="text"
-          name="parent_number"
-          placeholder="Parent Number"
-          value={formData.parent_number}
-          onChange={handleChange}
-          required
-          style={styles.input}
-        />
-        <input
-          type="text"
-          name="stplace"
-          placeholder="Place"
-          value={formData.stplace}
-          onChange={handleChange}
-          required
-          style={styles.input}
-        />
-        <input
-          type="email"
-          name="stemail"
-          placeholder="Email"
-          value={formData.stemail}
-          onChange={handleChange}
-          required
-          style={styles.input}
-        />
+        {[
+          { name: "student_name", placeholder: "Student Name" },
+          { name: "student_class", placeholder: "Class" },
+          { name: "stparent_name", placeholder: "Parent Name" },
+          { name: "parent_number", placeholder: "Parent Number" },
+          { name: "stplace", placeholder: "Place" },
+          { name: "stemail", placeholder: "Email", type: "email" },
+        ].map((field, index) => (
+          <input
+            key={index}
+            type={field.type || "text"}
+            name={field.name}
+            placeholder={field.placeholder}
+            value={formData[field.name]}
+            onChange={handleChange}
+            required
+            style={{
+              ...styles.input,
+              backgroundColor:
+                theme === "dark" ? "#2c2c2c" : "white",
+              color: theme === "dark" ? "#f0f0f0" : "#000",
+              border:
+                theme === "dark"
+                  ? "1px solid #555"
+                  : "1px solid #ccc",
+            }}
+          />
+        ))}
 
         <div style={styles.buttonRow}>
           <button type="submit" style={styles.saveBtn}>
-            💾 Save Changes
+            Save Changes
           </button>
           <button
             type="button"
             style={styles.cancelBtn}
             onClick={() => navigate("/students")}
           >
-            ❌ Cancel
+            Cancel
           </button>
         </div>
       </form>
@@ -133,19 +127,16 @@ function EditStudent() {
 
 export default EditStudent;
 
-// ✅ Styles
 const styles = {
   container: {
     maxWidth: "600px",
     margin: "40px auto",
     padding: "30px",
-    background: "#f8f9fa",
     borderRadius: "10px",
-    boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
+    transition: "all 0.3s ease",
   },
   heading: {
     textAlign: "center",
-    color: "#2c3e50",
     marginBottom: "25px",
   },
   form: {
@@ -156,13 +147,15 @@ const styles = {
   input: {
     padding: "10px 12px",
     fontSize: "16px",
-    border: "1px solid #ccc",
     borderRadius: "6px",
+    outline: "none",
+    transition: "all 0.3s ease",
   },
   buttonRow: {
     marginTop: "20px",
     display: "flex",
-    justifyContent: "space-between",
+    justifyContent: "end",
+    gap: "10px",
   },
   saveBtn: {
     backgroundColor: "#27ae60",

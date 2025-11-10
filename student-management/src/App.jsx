@@ -26,18 +26,18 @@ function App() {
 
   const handleLogout = () => {
     setIsAuthenticated(false);
-    localStorage.removeItem("isAuthenticated"); // ✅ clear login status
+    localStorage.removeItem("isAuthenticated"); 
   };
 
   const handleLogin = () => {
     setIsAuthenticated(true);
-    localStorage.setItem("isAuthenticated", "true"); // ✅ persist login
+    localStorage.setItem("isAuthenticated", "true"); 
   };
 
   return (
     <Router>
       <Routes>
-        {/* Login Route */}
+      
         <Route
           path="/"
           element={
@@ -49,7 +49,7 @@ function App() {
           }
         />
 
-        {/* Protected Routes */}
+       
         <Route
           path="/*"
           element={
@@ -78,7 +78,7 @@ function MainLayout({ onLogout, darkMode, setDarkMode }) {
         <header className="header">
           <h1 className="title">Student Management</h1>
           <div className="header-actions">
-            <button
+            <button style={{fontSize:"14.4px"}}
               className="dark-mode-toggle"
               onClick={() => setDarkMode(!darkMode)}
             >

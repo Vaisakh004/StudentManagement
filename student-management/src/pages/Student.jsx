@@ -1,14 +1,14 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import plus from"../../src/assets/add2.png"
-import edit1 from"../../src/assets/pencil.png"
-import delete1 from "../../src/assets/bin.png"
+import plus from "../../src/assets/add2.png";
+import edit1 from "../../src/assets/pencil.png";
+import delete1 from "../../src/assets/bin.png";
+import "../../src/Student.css"; 
 
 function Student() {
   const [students, setStudents] = useState([]);
   const navigate = useNavigate();
 
-  // ✅ Fetch all students from Spring Boot
   const fetchStudents = async () => {
     try {
       const res = await fetch("http://localhost:8080/api/students/all");
@@ -23,21 +23,19 @@ function Student() {
     fetchStudents();
   }, []);
 
-  // ✅ Delete student
   const handleDelete = async (id) => {
     if (window.confirm("Are you sure you want to delete this student?")) {
       try {
         await fetch(`http://localhost:8080/api/students/delete/${id}`, {
           method: "DELETE",
         });
-        fetchStudents(); // refresh list after deletion
+        fetchStudents();
       } catch (err) {
         console.error("Error deleting student:", err);
       }
     }
   };
 
-  // ✅ Edit student (navigate to edit form page)
   const handleEdit = (student) => {
     navigate(`/editstudent/${student.student_id}`, { state: { student } });
   };
@@ -45,15 +43,16 @@ function Student() {
   return (
     <div className="content">
       <div style={{ textAlign: "right", marginBottom: "20px" }}>
-        <button onClick={() => navigate("/addstudent")} style={styles.button}  >
-      <div style={{display:"flex",alignItems:"center",gap:"10px"}}>  <img src={plus} alt="" width={20} height={20}/> Add Student</div>
+        <button onClick={() => navigate("/addstudent")} className="add-btn">
+          <img src={plus} alt="" width={20} height={20} />
+          Add Student
         </button>
       </div>
 
-      <h2 style={styles.subheading}>Student List</h2>
+      <h2>Student List</h2>
 
       <div style={{ overflowX: "auto" }}>
-        <table style={styles.table} className="student-table">
+        <table className="student-table">
           <thead>
             <tr>
               <th>ID</th>
@@ -63,7 +62,7 @@ function Student() {
               <th>Phone</th>
               <th>Place</th>
               <th>Email</th>
-              <th style={{textAlign:"center"}}>Actions</th> 
+              <th style={{ textAlign: "center" }}>Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -80,15 +79,17 @@ function Student() {
                   <td style={{ textAlign: "center" }}>
                     <button
                       onClick={() => handleEdit(s)}
-                      style={{ ...styles.actionBtn, backgroundColor: "#27ae60" }}
+                      className="action-btn"
+                      style={{ backgroundColor: "#27ae60" }}
                     >
-                   <div style={{display:"flex",alignItems:"center",gap:"10px"}}>   <img src={edit1} alt="" width={20} height={20}/> </div>
+                      <img src={edit1} alt="Edit" width={20} height={20} />
                     </button>
                     <button
                       onClick={() => handleDelete(s.student_id)}
-                      style={{ ...styles.actionBtn, backgroundColor: "#e74c3c" }}
+                      className="action-btn"
+                      style={{ backgroundColor: "#e74c3c" }}
                     >
-                      <div style={{display:"flex",alignItems:"center",gap:"10px"}}>   <img src={delete1} alt="" width={20} height={20}/> </div>
+                      <img src={delete1} alt="Delete" width={20} height={20} />
                     </button>
                   </td>
                 </tr>
@@ -108,34 +109,3 @@ function Student() {
 }
 
 export default Student;
-
-// ✅ Styles
-const styles = {
-  button: {
-    backgroundColor: "#007bff",
-    color: "white",
-    border: "none",
-    padding: "10px 20px",
-    borderRadius: "6px",
-    cursor: "pointer",
-
-  },
-  subheading: {
-    textAlign: "center",
-    color: "#34495e",
-    marginTop: "20px",
-  },
-  table: {
-    width: "100%",
-    borderCollapse: "collapse",
-    marginTop: "10px",
-  },
-  actionBtn: {
-    color: "white",
-    border: "none",
-    padding: "6px 12px",
-    borderRadius: "6px",
-    cursor: "pointer",
-    margin: "0 5px",
-  },
-};

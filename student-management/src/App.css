@@ -1,18 +1,19 @@
-#root{
+
+#root {
   width: 100%;
 }
 
 body {
   margin: 0;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #f4f6f8;
-  color: #333;
-  transition: all 0.3s ease;
+  background-color: #f5f6fa;
+  color: #2f3640;
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 body.dark-mode {
-  background-color: #1a1a1a;
-  color: #eaeaea;
+  background-color: #0f1115;
+  color: #e6e6e6;
 }
 
 /* ===== Login Page ===== */
@@ -21,20 +22,35 @@ body.dark-mode {
   height: 100vh;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(120deg, #4a90e2, #7b61ff);
+  background-color: #e3eeff;
+}
+
+body.dark-mode .login-container {
+  background-color: #0f172a;
 }
 
 .login-box {
-  background-color: #fff;
+  background-color: #ffffff;
   padding: 40px 30px;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-  width: 300px;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  width: 320px;
   text-align: center;
+  transition: background-color 0.4s, box-shadow 0.4s;
+}
+
+body.dark-mode .login-box {
+  background-color: #1a1f2b;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
 }
 
 .login-box h2 {
   margin-bottom: 20px;
+  color: #007bff;
+}
+
+body.dark-mode .login-box h2 {
+  color: #4c8bff;
 }
 
 .login-box input {
@@ -43,241 +59,104 @@ body.dark-mode {
   margin: 8px 0;
   border: 1px solid #ccc;
   border-radius: 6px;
+  background-color: #f9f9f9;
+  color: #333;
+  transition: border 0.3s, background-color 0.3s;
+}
+
+body.dark-mode .login-box input {
+  background-color: #222834;
+  border: 1px solid #444;
+  color: #eee;
+}
+
+.login-box input:focus {
+  border-color: #007bff;
+  outline: none;
 }
 
 .login-box button {
   width: 100%;
   padding: 10px;
-  background-color: #4a90e2;
+  background-color: #007bff;
   color: white;
-  font-weight: bold;
+  font-weight: 600;
   border: none;
   border-radius: 6px;
   cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.login-box button:hover {
+  background-color: #0056b3;
+  transform: translateY(-1px);
 }
 
 .error {
-  color: red;
+  color: #ff4d4f;
   font-size: 0.9rem;
   margin-bottom: 10px;
 }
 
-/* ===== Main Layout ===== */
+
 .main-layout {
   display: flex;
   min-height: 100vh;
-  transition: background-color 0.3s, color 0.3s;
+  background-color: #f8f9fc;
+  transition: background-color 0.4s, color 0.4s;
 }
 
 .main-layout.dark {
-  background-color: #121212;
-  color: #ddd;
+  background-color: #121417;
+  color: #f0f0f0;
 }
 
-/* ===== Sidebar ===== */
-.sidebar {
-  width: 198px;
-  background-color: #fff;
-  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
 
-.sidebar h2 {
-  color: #4a90e2;
-}
-
-.sidebar nav {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.sidebar a {
-  text-decoration: none;
-  color: #333;
-  font-weight: 500;
-}
-
-.sidebar a:hover {
-  color: #4a90e2;
-}
-
-/* ===== Sidebar Footer ===== */
-.sidebar-footer {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.toggle-btn,
-.logout-btn {
-  background-color: #4a90e2;
-  border: none;
-  color: white;
-  padding: 8px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 500;
-  transition: background-color 0.3s;
-}
-
-.toggle-btn:hover,
-.logout-btn:hover {
-  background-color: #357ae8;
-}
-
-/* Dark Mode Sidebar */
-.main-layout.dark .sidebar {
-  background-color: #1f1f1f;
-}
-
-.main-layout.dark .sidebar a {
-  color: #ccc;
-}
-
-.main-layout.dark .sidebar a:hover {
-  color: #7b61ff;
-}
-
-/* ===== Content ===== */
-.content {
-  flex: 1;
-  padding: 30px;
-  background-color: #f9fafc;
-}
-
-.main-layout.dark .content {
-  background-color: #181818;
-}
-
-/* ===== Responsive ===== */
-@media (max-width: 768px) {
-  .main-layout {
-    flex-direction: column;
-  }
-
-  .sidebar {
-    width: 100%;
-    flex-direction: row;
-    justify-content: space-around;
-    box-shadow: none;
-    border-bottom: 1px solid #ddd;
-  }
-
-  .content {
-    padding: 15px;
-  }
-}
-/* ===== Student Table Styles ===== */
-.student-table {
-  width: 100%;
-  border-collapse: collapse;
-  background-color: #fff;
-  color: #333;
-  transition: background-color 0.3s, color 0.3s;
-}
-
-.student-table th,
-.student-table td {
-  padding: 10px;
-  border-bottom: 1px solid #ddd;
-  text-align: left;
-}
-
-.student-table th {
-  background-color: #2c3e50;
-  color: white;
-}
-
-/* 🌙 Dark Mode Overrides */
-body.dark-mode .student-table {
-  background-color: #1f1f1f;
-  color: #eaeaea;
-}
-
-body.dark-mode .student-table th {
-  background-color: #333;
-  color: #fff;
-}
-
-body.dark-mode .student-table td {
-  border-bottom: 1px solid #444;
-}
-.main-content{
-  width: 100%;
-}
-.header{
-display: flex;
-justify-content: space-around;
-align-items: center;
-}
-.header-actions{
-  display: flex
-;
-    gap: 17px;
-}
-/* --- Sidebar Base --- */
 .sidebar {
   width: 198px;
   height: 100vh;
   background-color: #ffffff;
   border-right: 1px solid #ddd;
   padding: 20px 15px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: all 0.3s ease;
   position: fixed;
   top: 0;
   left: 0;
-}
-
-/* --- Header --- */
-.sidebar-header {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: background-color 0.4s, border-color 0.4s;
 }
 
-.sidebar-logo {
-  width: 35px;
-  height: 35px;
-}
-
-.sidebar-header h2 {
+.sidebar h2 {
   font-size: 1.1rem;
-  color: #333;
+  color: #007bff;
+  margin-bottom: 10px;
 }
 
-/* --- Navigation Links --- */
 .sidebar-nav {
   display: flex;
   flex-direction: column;
-  margin-top: 40px;
   gap: 12px;
+  margin-top: 40px;
 }
 
 .sidebar-nav a {
   text-decoration: none;
-  color: #444;
+  color: #333;
   font-weight: 500;
   font-size: 1rem;
   padding: 10px 14px;
   border-radius: 8px;
-  transition: background 0.2s, color 0.2s;
+  transition: background-color 0.25s, color 0.25s;
 }
 
 .sidebar-nav a:hover {
-  background-color: #f0f4ff;
+  background-color: #eef3ff;
   color: #0056b3;
 }
 
 .sidebar-nav a.active {
-  background-color: #0056b3;
+  background-color: #007bff;
   color: #fff;
 }
 
@@ -298,22 +177,22 @@ align-items: center;
   border-radius: 6px;
   cursor: pointer;
   font-size: 0.9rem;
-  transition: background-color 0.2s;
+  transition: background-color 0.3s, transform 0.2s;
 }
 
 .dark-toggle:hover,
 .logout-btn:hover {
   background-color: #0056b3;
+  transform: translateY(-1px);
 }
 
-/* --- Dark Mode --- */
 .sidebar.dark {
-  background-color: #1e1e1e;
+  background-color: #1a1f27;
   border-right: 1px solid #333;
 }
 
 .sidebar.dark h2 {
-  color: #fff;
+  color: #4c8bff;
 }
 
 .sidebar.dark a {
@@ -321,72 +200,31 @@ align-items: center;
 }
 
 .sidebar.dark a:hover {
-  background-color: #333;
+  background-color: #2a2f3b;
   color: #fff;
 }
 
 .sidebar.dark a.active {
-  background-color: #007bff;
+  background-color: #0056b3;
 }
 
-.sidebar.dark .dark-toggle,
-.sidebar.dark .logout-btn {
-  background-color: #333;
-}
 
-.sidebar.dark .dark-toggle:hover,
-.sidebar.dark .logout-btn:hover {
-  background-color: #555;
-}
-/* === MAIN LAYOUT === */
-.main-layout {
-  display: flex;
-  min-height: 100vh;
-  background-color: #f9f9f9;
-}
-
-/* === SIDEBAR === */
-.sidebar {
-  width: 198px;
-  height: 100vh;
-  background-color: #ffffff;
-  border-right: 1px solid #ddd;
-  padding: 20px 15px;
-  position: fixed;
-  top: 0;
-  left: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: all 0.3s ease;
-  z-index: 100; /* stays above content */
-}
-
-/* === MAIN CONTENT AREA === */
-.main-content {
-  margin-left: 230px; /* ✅ make space for sidebar */
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
-
-/* === HEADER === */
 .header {
   position: sticky;
   top: 0;
-  background-color: #fff;
+  background-color: #ffffff;
   border-bottom: 1px solid #ddd;
   padding: 15px 25px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   z-index: 10;
+  transition: background-color 0.4s, border-color 0.4s;
 }
 
 .title {
   font-size: 1.6rem;
-  color: #333;
+  color: #2d3436;
 }
 
 .header-actions {
@@ -402,32 +240,102 @@ align-items: center;
   padding: 8px 14px;
   border-radius: 5px;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: background-color 0.3s, transform 0.2s;
 }
 
 .dark-mode-toggle:hover,
 .logout-btn:hover {
   background-color: #0056b3;
-  border: none;
-}
-
-/* === PAGE CONTENT === */
-.content {
-  flex: 1;
-  padding: 20px;
-}
-
-/* === DARK MODE === */
-.dark .main-content {
-  background-color: #121212;
-  color: #f0f0f0;
+  transform: translateY(-1px);
 }
 
 .dark .header {
-  background-color: #1e1e1e;
+  background-color: #1a1f27;
   border-bottom: 1px solid #333;
 }
 
 .dark .title {
+  color: #ffffff;
+}
+
+
+.main-content {
+  margin-left: 230px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f9fafc;
+  transition: background-color 0.4s;
+}
+
+.dark .main-content {
+  background-color: #121417;
+}
+
+
+.student-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  color: #333;
+  transition: background-color 0.4s, color 0.4s;
+}
+
+.student-table th,
+.student-table td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #eaeaea;
+  text-align: left;
+}
+
+.student-table th {
+  background-color: #007bff;
+  color: white;
+  font-weight: 600;
+}
+
+.student-table tr:hover {
+  background-color: #f3f6ff;
+}
+
+body.dark-mode .student-table {
+  background-color: #1a1f27;
+  color: #eaeaea;
+}
+
+body.dark-mode .student-table th {
+  background-color: #333c4f;
   color: #fff;
+}
+
+body.dark-mode .student-table td {
+  border-bottom: 1px solid #444;
+}
+
+body.dark-mode .student-table tr:hover {
+  background-color: #222834;
+}
+
+
+@media (max-width: 768px) {
+  .main-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    justify-content: space-around;
+    position: relative;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
 }

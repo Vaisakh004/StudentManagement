@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
-import img1 from"../../src/assets/stu2.png"
+import img1 from"../../src/assets/logo.png"
 import student from"../../src/assets/graduated.png"
 import learn from"../../src/assets/learning.png"
 import dash from"../../src/assets/home.png"
@@ -28,16 +28,16 @@ function Sidebar({ onLogout, darkMode, setDarkMode }) {
       </div>
 
       <nav className="sidebar-nav">
-        {/* <div className="sidebar-header" >
-        <img
+        <div className="sidebar-header" >
+        {/* <img
           src={img1}
           alt="Logo"
           className="sidebar-logo"
           width={30}
-          height={30}
-        />
+          height={}
+        /> */}
         
-      </div> */}
+      </div>
         <Link
           to="/dashboard"
           className={activePath === "/dashboard" ? "active" : ""}
@@ -60,17 +60,6 @@ function Sidebar({ onLogout, darkMode, setDarkMode }) {
         </Link>
       </nav>
 
-      {/* <div className="sidebar-footer">
-        <button
-          className="dark-toggle"
-          onClick={() => setDarkMode(!darkMode)}
-        >
-          {darkMode ? "☀️ Light Mode" : "🌙 Dark Mode"}
-        </button>
-        <button className="logout-btn" onClick={onLogout}>
-          🚪 Logout
-        </button>
-      </div> */}
     </div>
   );
 }

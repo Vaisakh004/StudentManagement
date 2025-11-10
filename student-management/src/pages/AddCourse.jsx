@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 function AddCourse() {
@@ -10,9 +10,19 @@ function AddCourse() {
     description: "",
   });
 
+  const [isDarkMode, setIsDarkMode] = useState(false);
   const navigate = useNavigate();
 
-  // ✅ Submit new course
+ 
+  useEffect(() => {
+    const observer = new MutationObserver(() => {
+      setIsDarkMode(document.body.classList.contains("dark-mode"));
+    });
+    observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    setIsDarkMode(document.body.classList.contains("dark-mode"));
+    return () => observer.disconnect();
+  }, []);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
@@ -23,91 +33,212 @@ function AddCourse() {
       });
 
       if (res.ok) {
-        alert("✅ Course added successfully!");
-        navigate("/courses"); // Redirect to course list
+        alert(" Course added successfully!");
+        navigate("/course");
       } else {
-        alert("❌ Failed to add course");
+        alert(" Failed to add course");
       }
     } catch (err) {
       console.error("Error adding course:", err);
     }
   };
 
-  return (
-    <div className="content">
-      <h1 style={styles.heading}>Add New Course</h1>
 
-      <form onSubmit={handleSubmit} style={styles.form}>
-        {/* First Row */}
-        <div style={styles.row}>
-          <div style={styles.field}>
-            <label style={styles.label}>Course Name</label>
+  const theme = {
+    light: {
+      pageBg: "#f5f6fa",
+      text: "#1f2937",
+      heading: "#2c3e50",
+      label: "#34495e",
+      inputBg: "#fff",
+      inputBorder: "#ccc",
+      inputColor: "#333",
+      buttonBg: "#4a90e2",
+      buttonHover: "#357ae8",
+      cancelBg: "#555",
+      shadow: "0 4px 12px rgba(0,0,0,0.1)",
+    },
+    dark: {
+      pageBg: "#0f1115",
+      text: "#e6e6e6",
+      heading: "#ffffff",
+      label: "#b0b0b0",
+      inputBg: "#1a1f27",
+      inputBorder: "#333",
+      inputColor: "#eaeaea",
+      buttonBg: "#4c8bff",
+      buttonHover: "#3a6fff",
+      cancelBg: "#666",
+      shadow: "0 4px 15px rgba(0,0,0,0.5)",
+    },
+  };
+
+  const t = isDarkMode ? theme.dark : theme.light;
+
+  return (
+    <div
+      className="content"
+      style={{
+        backgroundColor: t.pageBg,
+        minHeight: "80vh",
+        color: t.text,
+        padding: "40px 20px",
+        transition: "all 0.3s ease",
+      }}
+    >
+      <h1
+        style={{
+          textAlign: "center",
+          color: t.heading,
+          marginBottom: "30px",
+          fontSize: "26px",
+          fontWeight: "700",
+        }}
+      >
+        Add New Course
+      </h1>
+
+      <form
+        onSubmit={handleSubmit}
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "25px",
+          alignItems: "center",
+        }}
+      >
+ 
+        <div style={rowStyle}>
+          <div style={fieldStyle}>
+            <label style={{ ...labelStyle, color: t.label }}>Course Name</label>
             <input
               type="text"
               value={form.courseName}
               onChange={(e) => setForm({ ...form, courseName: e.target.value })}
-              style={styles.input}
+              style={{
+                ...inputStyle,
+                backgroundColor: t.inputBg,
+                border: `1px solid ${t.inputBorder}`,
+                color: t.inputColor,
+                boxShadow: t.shadow,
+              }}
               required
             />
           </div>
 
-          <div style={styles.field}>
-            <label style={styles.label}>Course Code</label>
+          <div style={fieldStyle}>
+            <label style={{ ...labelStyle, color: t.label }}>Course Code</label>
             <input
               type="text"
               value={form.courseCode}
               onChange={(e) => setForm({ ...form, courseCode: e.target.value })}
-              style={styles.input}
+              style={{
+                ...inputStyle,
+                backgroundColor: t.inputBg,
+                border: `1px solid ${t.inputBorder}`,
+                color: t.inputColor,
+                boxShadow: t.shadow,
+              }}
               required
             />
           </div>
         </div>
 
-        {/* Second Row */}
-        <div style={styles.row}>
-          <div style={styles.field}>
-            <label style={styles.label}>Instructor</label>
+       
+        <div style={rowStyle}>
+          <div style={fieldStyle}>
+            <label style={{ ...labelStyle, color: t.label }}>Instructor</label>
             <input
               type="text"
               value={form.instructor}
               onChange={(e) => setForm({ ...form, instructor: e.target.value })}
-              style={styles.input}
+              style={{
+                ...inputStyle,
+                backgroundColor: t.inputBg,
+                border: `1px solid ${t.inputBorder}`,
+                color: t.inputColor,
+                boxShadow: t.shadow,
+              }}
               required
             />
           </div>
 
-          <div style={styles.field}>
-            <label style={styles.label}>Duration (in weeks)</label>
+          <div style={fieldStyle}>
+            <label style={{ ...labelStyle, color: t.label }}>Duration (Weeks)</label>
             <input
               type="number"
               value={form.duration}
               onChange={(e) => setForm({ ...form, duration: e.target.value })}
-              style={styles.input}
+              style={{
+                ...inputStyle,
+                backgroundColor: t.inputBg,
+                border: `1px solid ${t.inputBorder}`,
+                color: t.inputColor,
+                boxShadow: t.shadow,
+              }}
               required
             />
           </div>
         </div>
 
-        {/* Description (Full width) */}
-        <div style={styles.field}>
-          <label style={styles.label}>Description</label>
+        <div style={{ ...fieldStyle, maxWidth: "640px" ,width:"640px"}}>
+          <label style={{ ...labelStyle, color: t.label }}>Description</label>
           <textarea
             value={form.description}
             onChange={(e) => setForm({ ...form, description: e.target.value })}
-            style={styles.textarea}
+            style={{
+              ...inputStyle,
+              height: "90px",
+              resize: "none",
+              backgroundColor: t.inputBg,
+              border: `1px solid ${t.inputBorder}`,
+              color: t.inputColor,
+              boxShadow: t.shadow,
+            }}
             required
           />
         </div>
 
-        {/* Buttons */}
-        <div style={{ textAlign: "center", marginTop: "20px" }}>
-          <button type="submit" style={styles.button}>
+     
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            gap: "20px",
+            marginTop: "20px",
+          }}
+        >
+          <button
+            type="submit"
+            style={{
+              backgroundColor: t.buttonBg,
+              color: "#fff",
+              border: "none",
+              padding: "10px 20px",
+              borderRadius: "8px",
+              cursor: "pointer",
+              fontWeight: "600",
+              transition: "background-color 0.3s ease",
+            }}
+            onMouseOver={(e) => (e.currentTarget.style.backgroundColor = t.buttonHover)}
+            onMouseOut={(e) => (e.currentTarget.style.backgroundColor = t.buttonBg)}
+          >
             Save Course
           </button>
+
           <button
             type="button"
             onClick={() => navigate("/courses")}
-            style={{ ...styles.button, backgroundColor: "#555", marginLeft: "10px" }}
+            style={{
+              backgroundColor: t.cancelBg,
+              color: "#fff",
+              border: "none",
+              padding: "10px 20px",
+              borderRadius: "8px",
+              cursor: "pointer",
+              fontWeight: "600",
+              transition: "background-color 0.3s ease",
+            }}
           >
             Cancel
           </button>
@@ -119,57 +250,32 @@ function AddCourse() {
 
 export default AddCourse;
 
-// ✅ Bright and responsive styling
-const styles = {
-  heading: {
-    textAlign: "center",
-    color: "#2c3e50",
-    marginBottom: "30px",
-  },
-  form: {
-    maxWidth: "800px",
-    margin: "0 auto",
-    backgroundColor: "white",
-    padding: "30px",
-    borderRadius: "10px",
-    boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
-  },
-  row: {
-    display: "flex",
-    justifyContent: "space-between",
-    gap: "20px",
-    marginBottom: "20px",
-  },
-  field: {
-    flex: 1,
-    display: "flex",
-    flexDirection: "column",
-  },
-  label: {
-    marginBottom: "6px",
-    fontWeight: "bold",
-    color: "#1a73e8", // 🔵 Bright blue label for visibility
-  },
-  input: {
-    padding: "10px",
-    border: "1px solid #ccc",
-    borderRadius: "6px",
-    fontSize: "14px",
-  },
-  textarea: {
-    width: "100%",
-    padding: "10px",
-    border: "1px solid #ccc",
-    borderRadius: "6px",
-    fontSize: "14px",
-    height: "80px",
-  },
-  button: {
-    backgroundColor: "#4a90e2",
-    color: "white",
-    border: "none",
-    padding: "10px 20px",
-    borderRadius: "6px",
-    cursor: "pointer",
-  },
+
+const rowStyle = {
+  display: "flex",
+  justifyContent: "center",
+  gap: "30px",
+  flexWrap: "wrap",
+  width: "100%",
+  maxWidth: "700px",
+};
+
+const fieldStyle = {
+  display: "flex",
+  flexDirection: "column",
+  width: "300px",
+};
+
+const labelStyle = {
+  marginBottom: "6px",
+  fontWeight: "600",
+  fontSize: "14px",
+};
+
+const inputStyle = {
+  padding: "10px",
+  fontSize: "15px",
+  borderRadius: "8px",
+  outline: "none",
+  transition: "all 0.3s ease",
 };

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 
 function EditCourse() {
@@ -6,7 +6,14 @@ function EditCourse() {
   const location = useLocation();
   const courseData = location.state?.courses;
 
-  // ✅ Redirect if no course data (e.g., direct access)
+  const [theme, setTheme] = useState(localStorage.getItem("theme") || "light");
+
+  useEffect(() => {
+    const savedTheme = localStorage.getItem("theme") || "light";
+    document.body.className = savedTheme === "dark" ? "dark-mode" : "";
+    setTheme(savedTheme);
+  }, []);
+
   if (!courseData) {
     navigate("/course");
   }
@@ -19,7 +26,6 @@ function EditCourse() {
     description: courseData.description,
   });
 
-  // ✅ Handle input change
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -27,7 +33,6 @@ function EditCourse() {
     });
   };
 
-  // ✅ Update course (PUT)
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -42,58 +47,58 @@ function EditCourse() {
       );
 
       if (res.ok) {
-        alert("✅ Course updated successfully!");
+        alert(" Course updated successfully!");
         navigate("/course");
       } else {
-        alert("❌ Failed to update course!");
+        alert(" Failed to update course!");
       }
     } catch (err) {
       console.error("Error updating course:", err);
-      alert("⚠️ Error occurred while updating!");
+      alert(" Error occurred while updating!");
     }
   };
 
   return (
-    <div style={styles.container}>
-      <h2 style={styles.heading}>✏️ Edit Course</h2>
+    <div
+      style={{
+        ...styles.container,
+        backgroundColor: theme === "dark" ? "#1e1e1e" : "#f8f9fa",
+        color: theme === "dark" ? "#eaeaea" : "#2c3e50",
+        boxShadow:
+          theme === "dark"
+            ? "0 2px 12px rgba(255,255,255,0.05)"
+            : "0 2px 10px rgba(0,0,0,0.1)",
+      }}
+    >
+      <h2  style={{
+    ...styles.heading,
+    color: theme === "dark" ? "#f5f5f5" : "#2c3e50",
+  }}>✏️ Edit Course</h2>
 
       <form onSubmit={handleSubmit} style={styles.form}>
-        <input
-          type="text"
-          name="courseName"
-          placeholder="Course Name"
-          value={formData.courseName}
-          onChange={handleChange}
-          required
-          style={styles.input}
-        />
-        <input
-          type="text"
-          name="courseCode"
-          placeholder="Course Code"
-          value={formData.courseCode}
-          onChange={handleChange}
-          required
-          style={styles.input}
-        />
-        <input
-          type="text"
-          name="instructor"
-          placeholder="Instructor"
-          value={formData.instructor}
-          onChange={handleChange}
-          required
-          style={styles.input}
-        />
-        <input
-          type="text"
-          name="duration"
-          placeholder="Duration"
-          value={formData.duration}
-          onChange={handleChange}
-          required
-          style={styles.input}
-        />
+        {[
+          { name: "courseName", placeholder: "Course Name" },
+          { name: "courseCode", placeholder: "Course Code" },
+          { name: "instructor", placeholder: "Instructor" },
+          { name: "duration", placeholder: "Duration" },
+        ].map((field, index) => (
+          <input
+            key={index}
+            type="text"
+            name={field.name}
+            placeholder={field.placeholder}
+            value={formData[field.name]}
+            onChange={handleChange}
+            required
+            style={{
+              ...styles.input,
+              backgroundColor: theme === "dark" ? "#2c2c2c" : "white",
+              color: theme === "dark" ? "#f0f0f0" : "#000",
+              border: theme === "dark" ? "1px solid #555" : "1px solid #ccc",
+            }}
+          />
+        ))}
+
         <textarea
           name="description"
           placeholder="Course Description"
@@ -101,19 +106,24 @@ function EditCourse() {
           onChange={handleChange}
           required
           rows="4"
-          style={{ ...styles.input, resize: "none" }}
+          style={{
+            ...styles.textarea,
+            backgroundColor: theme === "dark" ? "#2c2c2c" : "white",
+            color: theme === "dark" ? "#f0f0f0" : "#000",
+            border: theme === "dark" ? "1px solid #555" : "1px solid #ccc",
+          }}
         ></textarea>
 
         <div style={styles.buttonRow}>
           <button type="submit" style={styles.saveBtn}>
-            💾 Save Changes
+            Save Changes
           </button>
           <button
             type="button"
             style={styles.cancelBtn}
             onClick={() => navigate("/course")}
           >
-            ❌ Cancel
+            Cancel
           </button>
         </div>
       </form>
@@ -123,19 +133,16 @@ function EditCourse() {
 
 export default EditCourse;
 
-// ✅ Styles (same as EditStudent)
 const styles = {
   container: {
     maxWidth: "600px",
     margin: "40px auto",
     padding: "30px",
-    background: "#f8f9fa",
     borderRadius: "10px",
-    boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
+    transition: "all 0.3s ease",
   },
   heading: {
     textAlign: "center",
-    color: "#2c3e50",
     marginBottom: "25px",
   },
   form: {
@@ -146,13 +153,24 @@ const styles = {
   input: {
     padding: "10px 12px",
     fontSize: "16px",
-    border: "1px solid #ccc",
     borderRadius: "6px",
+    outline: "none",
+    transition: "all 0.3s ease",
+  },
+  textarea: {
+    padding: "10px 12px",
+    fontSize: "16px",
+    borderRadius: "6px",
+    outline: "none",
+    resize: "none",
+    transition: "all 0.3s ease",
+    lineHeight: "1.5",
   },
   buttonRow: {
     marginTop: "20px",
     display: "flex",
-    justifyContent: "space-between",
+    justifyContent: "end",
+    gap: "10px",
   },
   saveBtn: {
     backgroundColor: "#27ae60",
